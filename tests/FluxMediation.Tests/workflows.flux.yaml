@@ -1,0 +1,28 @@
+name: TestFlux
+
+usings:
+  - FluxMediation.Tests.Messages
+
+pipelines:
+- name: Http Flux
+  trigger:
+    key: http-flux
+    http:
+      method: GET
+      endpoint: /api/http-flux
+      headers:
+      - X-Correlation-Id
+  steps:
+  - results: DirectoryInfo
+    name: Extract Directory
+
+  - results: FileInfo
+    mode: stream
+    name: List Directory
+    when: .Exists
+    fires:
+      - name: Log File Info
+        by: each
+
+  - results: string[]
+    name: Filter PDF files

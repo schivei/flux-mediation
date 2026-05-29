@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FluxMediation/FluxMediation.csproj" Id="35b6ac44-5ef8-4b93-8b16-1753a2763d80" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FluxMediation.Tests/FluxMediation.Tests.csproj" Id="3db7d1bf-62f4-43fb-badc-4d14d3b1e248" />
+  </Folder>
+</Solution>
